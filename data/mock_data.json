@@ -1,0 +1,171 @@
+{
+  "system_overview": {
+    "total_videos_indexed": 18420,
+    "videos_processed_today": 1840,
+    "synopsis_generated": 642,
+    "faces_extracted_today": 248560,
+    "plates_extracted_today": 142380,
+    "total_faces_indexed": 12480000,
+    "total_plates_indexed": 8420000,
+    "watchlist_persons": 1248,
+    "watchlist_vehicles": 856,
+    "alerts_today": 89,
+    "alerts_high_priority": 14,
+    "active_searches": 12,
+    "concurrent_processing": 28,
+    "max_concurrent": 30,
+    "gpu_count": 4,
+    "compression_ratio_avg": 25,
+    "selectable_cameras": 350,
+    "active_schedules": 142
+  },
+  "license_info": {
+    "type": "Vĩnh viễn (Perpetual)",
+    "version": "E4 Video AI Synopsis & Forensic v4.2.0",
+    "max_cameras": "Không giới hạn",
+    "selectable_cameras": 350,
+    "concurrent_processing": 30,
+    "concurrent_processing_active": 28,
+    "support_until": "2028-12-31",
+    "compliance": ["ONVIF S/T", "RetinaFace v2", "PaddleOCR LPR", "ISO/IEC 19794-5 Face", "OpenAPI 3.0"],
+    "license_key": "CMC-E4-XXXX-XXXX-XXXX-2028"
+  },
+  "data_sources": [
+    { "id": "E1_RELAY", "name": "E1 C-VMS Relay", "icon": "🔄", "from": "Cam 01 + Cam 02 qua E1", "data": "Video relay theo lịch / on-demand", "freq": "Liên tục (≥50 cam)", "protocol": "RTSP (VMS relay)", "status": "online", "color": "#a855f7", "count": 5240 },
+    { "id": "VIDEO_UPLOAD", "name": "Upload File Video", "icon": "📁", "from": "User upload (web/desktop)", "data": "AVI, MPEG4, MOV, WMV, MP4, FLV", "freq": "On-demand", "protocol": "HTTPS Multipart", "status": "online", "color": "#3b82f6", "count": 18420 },
+    { "id": "VMS_BOSCH", "name": "VMS Bosch", "icon": "🎥", "from": "Tích hợp plugin", "data": "RTSP + ONVIF Profile S/T", "freq": "Liên tục", "protocol": "Bosch SDK", "status": "online", "color": "#10b981", "count": 1240 },
+    { "id": "VMS_AXIS", "name": "VMS Axis", "icon": "🎥", "from": "Tích hợp plugin", "data": "RTSP + ONVIF + VAPIX", "freq": "Liên tục", "protocol": "Axis VAPIX", "status": "online", "color": "#f59e0b", "count": 845 },
+    { "id": "VMS_AVIGILON", "name": "VMS Avigilon", "icon": "🎥", "from": "Tích hợp plugin", "data": "Avigilon Control Center", "freq": "Liên tục", "protocol": "ACC SDK", "status": "online", "color": "#ef4444", "count": 528 },
+    { "id": "VMS_MILESTONE", "name": "VMS Milestone XProtect", "icon": "🎥", "from": "Tích hợp plugin", "data": "MIP SDK + ONVIF", "freq": "Liên tục", "protocol": "Milestone MIP", "status": "online", "color": "#06b6d4", "count": 720 },
+    { "id": "VMS_HIKVISION", "name": "VMS Hikvision", "icon": "🎥", "from": "Tích hợp plugin", "data": "ISAPI + RTSP", "freq": "Liên tục", "protocol": "Hikvision ISAPI", "status": "online", "color": "#fb923c", "count": 615 },
+    { "id": "VMS_DAHUA", "name": "VMS Dahua", "icon": "🎥", "from": "Tích hợp plugin", "data": "DH-SDK + RTSP", "freq": "Liên tục", "protocol": "Dahua DSS", "status": "online", "color": "#84cc16", "count": 432 }
+  ],
+  "supported_formats": [
+    { "ext": "AVI", "icon": "🎞️", "max_resolution": "8K", "codecs": "H.264, H.265, MJPEG" },
+    { "ext": "MP4", "icon": "📹", "max_resolution": "8K", "codecs": "H.264, H.265, AV1" },
+    { "ext": "MOV", "icon": "🎬", "max_resolution": "8K", "codecs": "H.264, ProRes" },
+    { "ext": "MPEG4", "icon": "🎥", "max_resolution": "4K", "codecs": "MPEG-4 Part 2" },
+    { "ext": "WMV", "icon": "📺", "max_resolution": "4K", "codecs": "WMV9, VC-1" },
+    { "ext": "FLV", "icon": "📼", "max_resolution": "1080p", "codecs": "H.264, Sorenson" },
+    { "ext": "MKV", "icon": "🎞️", "max_resolution": "8K", "codecs": "H.264, H.265, VP9" }
+  ],
+  "synopsis_jobs": [
+    { "id": "SYN_001", "name": "Cầu Long Biên - Cam 01 - 24/03 đêm", "source": "E1 Relay", "original_duration": "8h 00m", "synopsis_duration": "12m 18s", "compression": 39, "objects_detected": 1842, "status": "completed", "completed_at": "2 phút trước", "thumbnail": "🌃" },
+    { "id": "SYN_002", "name": "Hồ Hoàn Kiếm - Cam 02 - sáng nay", "source": "VMS Bosch", "original_duration": "4h 30m", "synopsis_duration": "7m 42s", "compression": 35, "objects_detected": 945, "status": "completed", "completed_at": "8 phút trước", "thumbnail": "☀️" },
+    { "id": "SYN_003", "name": "Khu phố cổ - Tổng hợp 3 cam - hôm qua", "source": "Upload (3 file)", "original_duration": "12h 00m", "synopsis_duration": "18m 30s", "compression": 39, "objects_detected": 3140, "status": "completed", "completed_at": "1 giờ trước", "thumbnail": "🏛️" },
+    { "id": "SYN_004", "name": "Sân Mỹ Đình - sự kiện bóng đá", "source": "VMS Axis", "original_duration": "5h 45m", "synopsis_duration": "9m 12s", "compression": 37, "objects_detected": 2480, "status": "processing", "progress": 68, "thumbnail": "⚽" },
+    { "id": "SYN_005", "name": "Đường Láng - tai nạn 18:30", "source": "E1 Relay", "original_duration": "1h 00m", "synopsis_duration": "—", "compression": 0, "objects_detected": 0, "status": "queued", "queue_position": 3, "thumbnail": "🚨" },
+    { "id": "SYN_006", "name": "Khu chung cư - kiểm tra 24/24", "source": "VMS Milestone", "original_duration": "24h 00m", "synopsis_duration": "32m 18s", "compression": 45, "objects_detected": 5840, "status": "completed", "completed_at": "3 giờ trước", "thumbnail": "🏢" }
+  ],
+  "extracted_faces": [
+    { "id": "F_001", "video": "SYN_001", "timestamp": "21:24:18", "camera": "CAM_LB_T1_03", "gender": "Nam", "age_range": "30-40", "attrs": ["áo đen", "đội mũ", "đeo kính"], "match_score": null, "is_watchlisted": false },
+    { "id": "F_002", "video": "SYN_002", "timestamp": "08:15:42", "camera": "CAM_HK_T1_02", "gender": "Nữ", "age_range": "20-30", "attrs": ["áo đỏ", "tóc dài", "đeo balo"], "match_score": 0.82, "is_watchlisted": true, "watch_id": "WL_P_042" },
+    { "id": "F_003", "video": "SYN_003", "timestamp": "14:32:08", "camera": "CAM_PC_T1_01", "gender": "Nam", "age_range": "40-50", "attrs": ["áo trắng", "quần đen", "tóc ngắn"], "match_score": null, "is_watchlisted": false },
+    { "id": "F_004", "video": "SYN_001", "timestamp": "22:08:55", "camera": "CAM_LB_T1_03", "gender": "Nam", "age_range": "20-30", "attrs": ["áo trắng", "đeo kính"], "match_score": 0.91, "is_watchlisted": true, "watch_id": "WL_P_018" },
+    { "id": "F_005", "video": "SYN_002", "timestamp": "09:48:32", "camera": "CAM_HK_T1_02", "gender": "Nữ", "age_range": "30-40", "attrs": ["áo xanh", "đeo túi xách"], "match_score": null, "is_watchlisted": false },
+    { "id": "F_006", "video": "SYN_006", "timestamp": "19:25:14", "camera": "CAM_CC_T1_05", "gender": "Nam", "age_range": "50+", "attrs": ["áo nâu", "đội mũ"], "match_score": null, "is_watchlisted": false },
+    { "id": "F_007", "video": "SYN_001", "timestamp": "23:42:11", "camera": "CAM_LB_T1_03", "gender": "Nam", "age_range": "20-30", "attrs": ["áo đen", "tóc nhuộm"], "match_score": 0.78, "is_watchlisted": true, "watch_id": "WL_P_055" },
+    { "id": "F_008", "video": "SYN_002", "timestamp": "10:12:08", "camera": "CAM_HK_T1_02", "gender": "Nữ", "age_range": "40-50", "attrs": ["áo hoa", "đeo nón"], "match_score": null, "is_watchlisted": false }
+  ],
+  "extracted_plates": [
+    { "id": "P_001", "plate": "30A-128.45", "video": "SYN_001", "timestamp": "21:30:24", "camera": "CAM_LB_T2_02", "vehicle_type": "Ô tô con", "color": "Trắng", "brand": "Toyota", "match_score": null, "is_watchlisted": false },
+    { "id": "P_002", "plate": "29H-456.78", "video": "SYN_003", "timestamp": "14:15:38", "camera": "CAM_PC_T2_03", "vehicle_type": "Xe máy", "color": "Đen", "brand": "Honda", "match_score": 0.95, "is_watchlisted": true, "watch_id": "WL_V_007" },
+    { "id": "P_003", "plate": "30E-789.12", "video": "SYN_002", "timestamp": "08:42:15", "camera": "CAM_HK_T2_01", "vehicle_type": "Ô tô con", "color": "Đỏ", "brand": "Mazda", "match_score": null, "is_watchlisted": false },
+    { "id": "P_004", "plate": "29A-234.56", "video": "SYN_006", "timestamp": "20:18:42", "camera": "CAM_CC_T2_02", "vehicle_type": "Xe tải nhẹ", "color": "Xanh", "brand": "Hyundai", "match_score": 0.83, "is_watchlisted": true, "watch_id": "WL_V_023" },
+    { "id": "P_005", "plate": "30F-567.89", "video": "SYN_001", "timestamp": "22:25:18", "camera": "CAM_LB_T2_02", "vehicle_type": "Ô tô con", "color": "Đen", "brand": "Mercedes", "match_score": null, "is_watchlisted": false },
+    { "id": "P_006", "plate": "30K-345.21", "video": "SYN_003", "timestamp": "15:08:55", "camera": "CAM_PC_T2_03", "vehicle_type": "Xe máy", "color": "Trắng", "brand": "Yamaha", "match_score": null, "is_watchlisted": false },
+    { "id": "P_007", "plate": "29B-678.43", "video": "SYN_002", "timestamp": "09:30:14", "camera": "CAM_HK_T2_01", "vehicle_type": "Xe tải nặng", "color": "Vàng", "brand": "Hino", "match_score": 0.79, "is_watchlisted": true, "watch_id": "WL_V_011" },
+    { "id": "P_008", "plate": "30G-901.27", "video": "SYN_006", "timestamp": "21:45:08", "camera": "CAM_CC_T2_02", "vehicle_type": "Xe khách", "color": "Xanh", "brand": "Thaco", "match_score": null, "is_watchlisted": false }
+  ],
+  "watchlist_persons": [
+    { "id": "WL_P_018", "name": "Đối tượng A.18 - truy nã", "category": "Truy nã", "added_by": "operator01", "added_date": "2026-04-15", "matches_today": 1, "total_matches": 8, "threshold": 0.75, "priority": "high", "source": "Hồ sơ CA Hà Nội" },
+    { "id": "WL_P_042", "name": "Đối tượng A.42 - tình nghi trộm cắp", "category": "Tình nghi", "added_by": "operator02", "added_date": "2026-04-22", "matches_today": 1, "total_matches": 3, "threshold": 0.70, "priority": "medium", "source": "Camera khu chung cư" },
+    { "id": "WL_P_055", "name": "Đối tượng A.55 - mất tích trẻ em", "category": "Mất tích", "added_by": "investigator01", "added_date": "2026-05-01", "matches_today": 1, "total_matches": 2, "threshold": 0.75, "priority": "high", "source": "Gia đình cung cấp" }
+  ],
+  "watchlist_vehicles": [
+    { "id": "WL_V_007", "plate": "29H-456.78", "vehicle": "Honda Wave - đen", "category": "Trộm cắp", "added_by": "operator01", "added_date": "2026-04-28", "matches_today": 1, "total_matches": 5, "threshold": 0.85, "priority": "high", "source": "Đơn báo mất xe" },
+    { "id": "WL_V_011", "plate": "29B-678.43", "vehicle": "Hino - tải nặng vàng", "category": "Vi phạm tải trọng", "added_by": "operator02", "added_date": "2026-04-30", "matches_today": 1, "total_matches": 12, "threshold": 0.80, "priority": "medium", "source": "TT Đăng kiểm" },
+    { "id": "WL_V_023", "plate": "29A-234.56", "vehicle": "Hyundai tải nhẹ - xanh", "category": "Vi phạm cấm đường", "added_by": "operator03", "added_date": "2026-05-03", "matches_today": 1, "total_matches": 7, "threshold": 0.80, "priority": "low", "source": "PCSGT" }
+  ],
+  "alerts": [
+    { "id": "ALT_001", "type": "face", "watchlist_id": "WL_P_018", "watchlist_name": "Đối tượng A.18 - truy nã", "match_score": 0.91, "camera": "CAM_LB_T1_03", "location": "Cầu Long Biên", "time": "vừa xong", "video_clip": "SYN_001", "thumbnail_time": "22:08:55", "priority": "high", "status": "new" },
+    { "id": "ALT_002", "type": "vehicle", "watchlist_id": "WL_V_007", "watchlist_name": "Honda Wave - đen (mất cắp)", "plate": "29H-456.78", "match_score": 0.95, "camera": "CAM_PC_T2_03", "location": "Phố cổ", "time": "3 phút", "video_clip": "SYN_003", "thumbnail_time": "14:15:38", "priority": "high", "status": "new" },
+    { "id": "ALT_003", "type": "face", "watchlist_id": "WL_P_042", "watchlist_name": "Đối tượng A.42 - tình nghi", "match_score": 0.82, "camera": "CAM_HK_T1_02", "location": "Hồ Hoàn Kiếm", "time": "8 phút", "video_clip": "SYN_002", "thumbnail_time": "08:15:42", "priority": "medium", "status": "reviewed" },
+    { "id": "ALT_004", "type": "vehicle", "watchlist_id": "WL_V_023", "watchlist_name": "Hyundai tải - xanh (cấm đường)", "plate": "29A-234.56", "match_score": 0.83, "camera": "CAM_CC_T2_02", "location": "Khu chung cư", "time": "15 phút", "video_clip": "SYN_006", "thumbnail_time": "20:18:42", "priority": "low", "status": "reviewed" },
+    { "id": "ALT_005", "type": "vehicle", "watchlist_id": "WL_V_011", "watchlist_name": "Hino tải vàng - vi phạm tải", "plate": "29B-678.43", "match_score": 0.79, "camera": "CAM_HK_T2_01", "location": "Hồ Hoàn Kiếm", "time": "22 phút", "video_clip": "SYN_002", "thumbnail_time": "09:30:14", "priority": "medium", "status": "new" },
+    { "id": "ALT_006", "type": "face", "watchlist_id": "WL_P_055", "watchlist_name": "Đối tượng A.55 - mất tích", "match_score": 0.78, "camera": "CAM_LB_T1_03", "location": "Cầu Long Biên", "time": "35 phút", "video_clip": "SYN_001", "thumbnail_time": "23:42:11", "priority": "high", "status": "investigating" }
+  ],
+  "schedules": [
+    { "id": "SCH_001", "name": "Khu phố cổ - đêm khuya", "cameras": ["CAM_PC_T1_01", "CAM_PC_T1_02", "CAM_PC_T1_03"], "mode": "Tóm tắt + Face/Plate", "frequency": "Hàng ngày", "time_range": "22:00 - 05:00", "enabled": true, "next_run": "Hôm nay 22:00", "runs_count": 142 },
+    { "id": "SCH_002", "name": "Cầu Long Biên - giờ cao điểm", "cameras": ["CAM_LB_T1_01", "CAM_LB_T1_02", "CAM_LB_T1_03", "CAM_LB_T2_01"], "mode": "LPR + Watchlist", "frequency": "Hàng ngày", "time_range": "06:00 - 09:00, 17:00 - 20:00", "enabled": true, "next_run": "Hôm nay 17:00", "runs_count": 98 },
+    { "id": "SCH_003", "name": "Hồ Hoàn Kiếm - cuối tuần", "cameras": ["CAM_HK_T1_02", "CAM_HK_T2_01"], "mode": "Tổng hợp đầy đủ", "frequency": "Hàng tuần (T7, CN)", "time_range": "08:00 - 22:00", "enabled": true, "next_run": "Thứ 7 08:00", "runs_count": 26 },
+    { "id": "SCH_004", "name": "Sân Mỹ Đình - sự kiện", "cameras": ["CAM_MD_T1_01", "CAM_MD_T1_02", "CAM_MD_T1_03", "CAM_MD_T1_04", "CAM_MD_T2_01"], "mode": "Face Detection + Counting", "frequency": "1 lần (theo lịch sự kiện)", "time_range": "Theo sự kiện cụ thể", "enabled": true, "next_run": "12/05 19:00", "runs_count": 12 },
+    { "id": "SCH_005", "name": "Khu chung cư - liên tục 24/7", "cameras": ["CAM_CC_T1_01", "CAM_CC_T1_02", "CAM_CC_T1_03", "CAM_CC_T1_04", "CAM_CC_T1_05"], "mode": "Tóm tắt liên tục", "frequency": "Liên tục (Real-time)", "time_range": "24/24", "enabled": true, "next_run": "Đang chạy", "runs_count": 0 },
+    { "id": "SCH_006", "name": "Quận 1 - tuần tra đêm", "cameras": ["CAM_Q1_T1_01", "CAM_Q1_T1_02"], "mode": "Behavior Detection", "frequency": "Hàng đêm", "time_range": "00:00 - 06:00", "enabled": false, "next_run": "Tạm dừng", "runs_count": 65 }
+  ],
+  "search_filters_demo": {
+    "person_filters": {
+      "Lớp đối tượng": ["Người"],
+      "Giới tính": ["Nam", "Nữ"],
+      "Độ tuổi": ["Trẻ em", "20-30", "30-40", "40-50", "50+"],
+      "Màu áo": ["Đỏ", "Xanh", "Đen", "Trắng", "Vàng", "Nâu"],
+      "Màu quần": ["Đen", "Xanh", "Trắng", "Be"],
+      "Kiểu tóc": ["Ngắn", "Dài", "Buộc", "Hói"],
+      "Phụ kiện": ["Mũ", "Kính", "Khẩu trang", "Balo", "Túi xách"],
+      "Hướng đi": ["Lên", "Xuống", "Trái", "Phải"]
+    },
+    "vehicle_filters": {
+      "Lớp đối tượng": ["Xe"],
+      "Loại xe": ["Ô tô con", "Xe tải", "Xe buýt", "Xe khách", "Xe máy", "Xe đạp"],
+      "Màu xe": ["Trắng", "Đen", "Đỏ", "Xanh", "Bạc", "Vàng"],
+      "Hãng": ["Toyota", "Honda", "Hyundai", "Mazda", "Ford", "Mercedes", "BMW"],
+      "Hướng đi": ["Lên", "Xuống", "Trái", "Phải"],
+      "Tốc độ": ["< 20 km/h", "20-40", "40-60", ">60"]
+    }
+  },
+  "sample_searches": [
+    { "name": "Người đàn ông áo đen + mũ", "filters": "Nam • áo đen • có mũ", "results": 1240, "time_ms": 180 },
+    { "name": "Xe máy Honda đen", "filters": "Xe máy • Honda • Đen", "results": 8420, "time_ms": 95 },
+    { "name": "Ô tô đỏ trên Cầu Long Biên", "filters": "Ô tô • Đỏ • CAM_LB_*", "results": 285, "time_ms": 220 },
+    { "name": "Người đeo balo hướng từ phố cổ", "filters": "Người • Có balo • CAM_PC_*", "results": 542, "time_ms": 320 }
+  ],
+  "users": [
+    { "username": "admin", "fullname": "Quản trị viên hệ thống", "role": "Admin", "last_login": "Hôm nay 08:24", "actions_today": 142 },
+    { "username": "investigator01", "fullname": "Điều tra viên 01", "role": "Investigator", "last_login": "Hôm nay 09:15", "actions_today": 28 },
+    { "username": "operator01", "fullname": "Vận hành viên 01", "role": "Operator", "last_login": "Hôm nay 06:00", "actions_today": 85 },
+    { "username": "operator02", "fullname": "Vận hành viên 02", "role": "Operator", "last_login": "Hôm nay 07:30", "actions_today": 62 },
+    { "username": "operator03", "fullname": "Vận hành viên 03", "role": "Operator", "last_login": "Hôm qua 18:00", "actions_today": 0 },
+    { "username": "viewer01", "fullname": "Lãnh đạo CA quận", "role": "Viewer", "last_login": "Hôm nay 10:00", "actions_today": 12 },
+    { "username": "analyst01", "fullname": "Phân tích viên", "role": "Analyst", "last_login": "Hôm nay 08:00", "actions_today": 45 }
+  ],
+  "audit_logs": [
+    { "time": "10:42:18", "user": "admin", "action": "Thêm đối tượng vào watchlist (WL_P_055)", "ip": "10.10.1.5", "result": "ok" },
+    { "time": "10:38:42", "user": "operator01", "action": "Tìm kiếm: 'Xe máy Honda đen' - 8420 kết quả", "ip": "10.10.1.18", "result": "ok" },
+    { "time": "10:35:14", "user": "investigator01", "action": "Xem chi tiết alert ALT_001 (truy nã)", "ip": "10.10.1.12", "result": "ok" },
+    { "time": "10:30:08", "user": "operator02", "action": "Push synopsis SYN_004 vào hàng đợi", "ip": "10.10.1.21", "result": "ok" },
+    { "time": "10:28:32", "user": "operator01", "action": "Trích xuất face từ video upload (456 mặt)", "ip": "10.10.1.18", "result": "ok" },
+    { "time": "10:25:18", "user": "admin", "action": "Cập nhật schedule SCH_006 (tạm dừng)", "ip": "10.10.1.5", "result": "ok" },
+    { "time": "10:22:14", "user": "viewer01", "action": "Đăng nhập (2FA)", "ip": "10.10.2.8", "result": "ok" },
+    { "time": "10:18:42", "user": "—", "action": "Đăng nhập sai mật khẩu (operator99)", "ip": "10.10.5.12", "result": "fail" }
+  ],
+  "ai_models": [
+    { "name": "RetinaFace v2", "task": "Face Detection", "accuracy": 98.4, "speed_fps": 240, "gpu": "GPU 0" },
+    { "name": "CIVAMS.Face", "task": "Face Recognition (1:N)", "accuracy": 96.8, "speed_fps": 180, "gpu": "GPU 0" },
+    { "name": "PaddleOCR LPR", "task": "License Plate Recognition", "accuracy": 97.2, "speed_fps": 320, "gpu": "GPU 1" },
+    { "name": "PAR (Pedestrian Attribute)", "task": "Person Attribute Recognition", "accuracy": 92.5, "speed_fps": 145, "gpu": "GPU 1" },
+    { "name": "Vehicle Re-ID", "task": "Vehicle Recognition", "accuracy": 94.1, "speed_fps": 165, "gpu": "GPU 2" },
+    { "name": "YOLOv8 Object", "task": "Object Detection", "accuracy": 95.6, "speed_fps": 285, "gpu": "GPU 2" },
+    { "name": "Video Synopsis", "task": "Video Summarization", "accuracy": null, "speed_fps": null, "gpu": "GPU 3", "throughput": "1h video → 2 phút" }
+  ],
+  "gpu_stats": [
+    { "id": "GPU_0", "model": "NVIDIA RTX A6000", "vram": "48 GB", "usage_pct": 78, "memory_used": 38, "memory_total": 48, "tasks": ["RetinaFace", "CIVAMS.Face"], "concurrent": 8 },
+    { "id": "GPU_1", "model": "NVIDIA RTX A6000", "vram": "48 GB", "usage_pct": 82, "memory_used": 41, "memory_total": 48, "tasks": ["LPR", "PAR"], "concurrent": 8 },
+    { "id": "GPU_2", "model": "NVIDIA RTX A5000", "vram": "24 GB", "usage_pct": 65, "memory_used": 16, "memory_total": 24, "tasks": ["Vehicle Re-ID", "YOLOv8"], "concurrent": 7 },
+    { "id": "GPU_3", "model": "NVIDIA RTX A5000", "vram": "24 GB", "usage_pct": 88, "memory_used": 21, "memory_total": 24, "tasks": ["Video Synopsis"], "concurrent": 5 }
+  ],
+  "stats_daily": {
+    "videos_processed": [142, 158, 168, 184, 195, 178, 184],
+    "alerts_count": [42, 56, 68, 72, 89, 78, 89],
+    "labels": ["T2", "T3", "T4", "T5", "T6", "T7", "Hôm nay"]
+  }
+}

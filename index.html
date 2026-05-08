@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E4 - Video AI Synopsis & Forensic | CamAI Ecosystem</title>
+    <meta name="description" content="Phần mềm tóm tắt, phân tích video thông minh - CamAI E4">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">🎞️</div>
+                <span class="logo-text">CamAI <span>E4</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-tab="dashboard">📊 Tổng Quan</a>
+                <a href="#" class="nav-item" data-tab="synopsis">⚡ Tóm Tắt Video</a>
+                <a href="#" class="nav-item" data-tab="search">🔍 Tìm Kiếm Forensic</a>
+                <a href="#" class="nav-item" data-tab="watchlist">🚨 Watchlist & Cảnh Báo</a>
+                <a href="#" class="nav-item" data-tab="schedule">📅 Lập Lịch & Nguồn</a>
+                <a href="#" class="nav-item" data-tab="admin">👥 Báo Cáo & Quản Trị</a>
+                <a href="#" class="nav-item" data-tab="health">💓 Giám Sát Hệ Thống</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-dot online"></div>
+                <span>Hệ Thống Hoạt Động</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h1 id="pageTitle">Tổng Quan</h1>
+                <div class="header-right">
+                    <div class="system-overview">
+                        <span class="sys-stat">⚡ 642 Synopsis</span>
+                        <span class="sys-stat">👤 248K Faces</span>
+                        <span class="sys-stat">🚗 142K Plates</span>
+                    </div>
+                    <div class="hw-stats"><span>4 GPU</span><span>78% Avg</span><span>28/30 Concurrent</span></div>
+                    <div class="notif">🔔<span class="badge">14</span></div>
+                    <div class="avatar">E4</div>
+                </div>
+            </header>
+
+            <!-- TAB 1: TỔNG QUAN -->
+            <section id="dashboardTab" class="tab active">
+                <div class="dashboard-cards">
+                    <div class="dash-card">
+                        <div class="card-icon">🎞️</div>
+                        <div class="card-content">
+                            <div class="card-number">18,420</div>
+                            <div class="card-label">Video Đã Index</div>
+                            <div class="card-sub">1,840 xử lý hôm nay</div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-icon">⚡</div>
+                        <div class="card-content">
+                            <div class="card-number">642</div>
+                            <div class="card-label">Synopsis Hôm Nay</div>
+                            <div class="card-sub">Nén TB 25× (giờ → phút)</div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-icon">👤</div>
+                        <div class="card-content">
+                            <div class="card-number">12.48M</div>
+                            <div class="card-label">Faces Indexed</div>
+                            <div class="card-sub">+248K hôm nay</div>
+                        </div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-icon">🚨</div>
+                        <div class="card-content">
+                            <div class="card-number" style="color:var(--danger);">89</div>
+                            <div class="card-label">Cảnh Báo Hôm Nay</div>
+                            <div class="card-sub">14 high priority</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- License -->
+                <div class="license-section">
+                    <div class="license-card">
+                        <div class="license-icon">🔐</div>
+                        <div class="license-info">
+                            <div class="license-title">Bản Quyền Vĩnh Viễn (Perpetual)</div>
+                            <div class="license-key" id="licenseKey">CMC-E4-XXXX-XXXX-XXXX-2028</div>
+                            <div class="license-meta">
+                                <span>Camera: <strong id="licCam">≥350 chọn lựa</strong></span>
+                                <span>Đồng thời: <strong id="licCon">28 / 30</strong></span>
+                                <span>GPU: <strong>4 × NVIDIA</strong></span>
+                                <span>Hỗ trợ đến: <strong>2028-12-31</strong></span>
+                            </div>
+                        </div>
+                        <div class="compliance-tags" id="complianceTags"></div>
+                    </div>
+                </div>
+
+                <!-- Data Sources -->
+                <div class="sensor-section">
+                    <h3>📡 Tầng Nguồn — Tích Hợp 7+ VMS + Upload File</h3>
+                    <div class="sensor-grid" id="dataSourceGrid"></div>
+                </div>
+
+                <!-- Supported Formats -->
+                <div class="formats-section">
+                    <h3>🎬 Định Dạng Hỗ Trợ (Đầu vào ≥5MP)</h3>
+                    <div class="format-grid" id="formatGrid"></div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-section">
+                    <h3>📋 Hoạt Động Gần Đây</h3>
+                    <div class="activity-list" id="recentActivity"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TÓM TẮT VIDEO -->
+            <section id="synopsisTab" class="tab">
+                <div class="synopsis-dashboard">
+                    <h3>⚡ Tóm Tắt Video (PL06 #4) - Hàng Giờ → Vài Phút</h3>
+
+                    <!-- Synopsis Demo -->
+                    <div class="synopsis-demo">
+                        <div class="demo-header">
+                            <h4>🎬 Demo: SYN_001 - Cầu Long Biên - Cam 01 - 24/03 đêm</h4>
+                            <div class="compression-badge">Nén 39× • 8h → 12m 18s</div>
+                        </div>
+                        <div class="timeline-comparison">
+                            <div class="timeline-row">
+                                <div class="tl-label">📼 Gốc (8h 00m)</div>
+                                <div class="tl-bar original">
+                                    <div class="tl-fill" id="originalFill"></div>
+                                    <div class="tl-cursor"></div>
+                                </div>
+                                <div class="tl-time">8h 00m</div>
+                            </div>
+                            <div class="timeline-row">
+                                <div class="tl-label">⚡ Synopsis (12m 18s)</div>
+                                <div class="tl-bar synopsis">
+                                    <div class="tl-objects" id="synopsisObjects"></div>
+                                    <div class="tl-cursor active"></div>
+                                </div>
+                                <div class="tl-time">12m 18s</div>
+                            </div>
+                        </div>
+                        <div class="demo-preview">
+                            <div class="demo-video-frame">
+                                <img src="data/pexels-tkirkgoz-11546501.jpg" alt="synopsis preview"/>
+                                <div class="demo-overlay">
+                                    <div class="demo-stats">
+                                        <span>🎯 1,842 đối tượng</span>
+                                        <span>👤 248 người</span>
+                                        <span>🚗 1,594 phương tiện</span>
+                                        <span>⏱ Đang phát: 04:18 / 12:18</span>
+                                    </div>
+                                    <div class="play-btn">▶</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- All Synopsis Jobs -->
+                    <div class="jobs-section">
+                        <h3>📋 Hàng Đợi Tóm Tắt Video</h3>
+                        <div class="jobs-grid" id="jobsGrid"></div>
+                    </div>
+
+                    <!-- Upload + New Job -->
+                    <div class="upload-section">
+                        <h3>⬆️ Tạo Synopsis Mới</h3>
+                        <div class="upload-grid">
+                            <div class="upload-box">
+                                <div class="upload-icon">📁</div>
+                                <div class="upload-title">Kéo thả video vào đây</div>
+                                <div class="upload-sub">Hoặc bấm để chọn (AVI, MP4, MOV, WMV...)</div>
+                                <input type="file" multiple accept="video/*" id="videoUpload"/>
+                                <button class="btn-upload">Chọn Video</button>
+                            </div>
+                            <div class="upload-config">
+                                <h4>⚙️ Cấu hình Synopsis</h4>
+                                <div class="form-row">
+                                    <label>Mức độ nén:</label>
+                                    <select>
+                                        <option>20× (chất lượng cao)</option>
+                                        <option selected>25× (cân bằng)</option>
+                                        <option>40× (nén tối đa)</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <label>Đối tượng cần giữ lại:</label>
+                                    <div class="checkbox-row">
+                                        <label><input type="checkbox" checked/> 👤 Người</label>
+                                        <label><input type="checkbox" checked/> 🚗 Phương tiện</label>
+                                        <label><input type="checkbox"/> 🐕 Động vật</label>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <label>Vùng quan tâm (ROI):</label>
+                                    <button class="btn-roi">🎯 Vẽ ROI trên video</button>
+                                </div>
+                                <button class="btn-process">⚡ Bắt đầu Synopsis</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TÌM KIẾM FORENSIC -->
+            <section id="searchTab" class="tab">
+                <div class="search-dashboard">
+                    <h3>🔍 Tìm Kiếm Forensic Đa Bộ Lọc (PL06 #5,6,7) - Cross-Camera, Multi-Video</h3>
+
+                    <div class="search-layout">
+                        <!-- Filter Panel -->
+                        <div class="search-filters">
+                            <h4>🎛️ Bộ Lọc Tìm Kiếm</h4>
+
+                            <div class="filter-tabs">
+                                <button class="filter-tab active" data-target="person">👤 Người</button>
+                                <button class="filter-tab" data-target="vehicle">🚗 Phương tiện</button>
+                            </div>
+
+                            <div class="filter-content active" id="filterPerson"></div>
+                            <div class="filter-content" id="filterVehicle"></div>
+
+                            <!-- Common filters -->
+                            <div class="filter-section">
+                                <h5>📅 Thời gian</h5>
+                                <div class="form-row"><input type="datetime-local" placeholder="Từ"/></div>
+                                <div class="form-row"><input type="datetime-local" placeholder="Đến"/></div>
+                            </div>
+                            <div class="filter-section">
+                                <h5>📹 Phạm vi camera/video</h5>
+                                <div class="form-row">
+                                    <select multiple style="height:80px;">
+                                        <option>— Tất cả cam (≥300) —</option>
+                                        <option>CAM_LB_T1_* (Cầu Long Biên)</option>
+                                        <option>CAM_HK_T1_* (Hồ Hoàn Kiếm)</option>
+                                        <option>CAM_PC_T1_* (Phố cổ)</option>
+                                        <option>CAM_CC_T1_* (Khu chung cư)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="filter-section">
+                                <h5>🎯 Vùng quan tâm (ROI)</h5>
+                                <button class="btn-roi-search">🎯 Vẽ ROI trên video mẫu</button>
+                            </div>
+                            <div class="filter-section">
+                                <h5>📷 Tìm theo ảnh mẫu</h5>
+                                <button class="btn-img-search">📤 Upload ảnh người/biển số</button>
+                            </div>
+
+                            <button class="btn-search">🔍 TÌM KIẾM</button>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="search-results">
+                            <h4>📋 Kết Quả Tìm Kiếm</h4>
+                            <div class="search-stats">
+                                <span>📊 Tìm thấy <strong id="searchCount">8,420</strong> kết quả</span>
+                                <span>⚡ <strong id="searchTime">95ms</strong></span>
+                                <span>📹 <strong>142</strong> video</span>
+                                <span>📷 <strong>56</strong> camera</span>
+                            </div>
+
+                            <div class="sample-searches">
+                                <span style="font-size:11px;color:var(--txt2);">Quick Search:</span>
+                                <div class="quick-search-list" id="quickSearchList"></div>
+                            </div>
+
+                            <div class="results-tabs">
+                                <button class="results-tab active" data-rt="faces">👤 Faces (248)</button>
+                                <button class="results-tab" data-rt="plates">🚗 Plates (142)</button>
+                            </div>
+                            <div class="results-grid" id="searchResultsGrid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: WATCHLIST & CẢNH BÁO -->
+            <section id="watchlistTab" class="tab">
+                <div class="watchlist-dashboard">
+                    <h3>🚨 Watchlist (Danh Sách Nóng) & Cảnh Báo Realtime (PL06 #12,13,14,15)</h3>
+
+                    <!-- Alert Summary -->
+                    <div class="dashboard-cards">
+                        <div class="dash-card">
+                            <div class="card-icon" style="background:rgba(239,68,68,.15);">🚨</div>
+                            <div class="card-content">
+                                <div class="card-number" style="color:var(--danger);">14</div>
+                                <div class="card-label">High Priority</div>
+                                <div class="card-sub">Match >0.85</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon" style="background:rgba(245,158,11,.15);">⚠️</div>
+                            <div class="card-content">
+                                <div class="card-number" style="color:var(--warn);">42</div>
+                                <div class="card-label">Medium</div>
+                                <div class="card-sub">Match 0.75-0.85</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon">👤</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">1,248</div>
+                                <div class="card-label">Watchlist Người</div>
+                                <div class="card-sub">truy nã, mất tích, tình nghi</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon">🚗</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">856</div>
+                                <div class="card-label">Watchlist Phương tiện</div>
+                                <div class="card-sub">trộm cắp, vi phạm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Active Alerts -->
+                    <div class="active-alerts-section">
+                        <h3>🔥 Cảnh Báo Đang Hoạt Động (match ≥ 0.75)</h3>
+                        <div class="active-alerts-list" id="activeAlertsList"></div>
+                    </div>
+
+                    <!-- Watchlist Management -->
+                    <div class="watchlist-mgmt">
+                        <h3>📋 Quản Lý Watchlist</h3>
+                        <div class="wl-tabs">
+                            <button class="wl-tab active" data-wl="persons">👤 Người (1,248)</button>
+                            <button class="wl-tab" data-wl="vehicles">🚗 Phương tiện (856)</button>
+                        </div>
+                        <div class="wl-toolbar">
+                            <button class="btn-wl-add">➕ Thêm vào Watchlist</button>
+                            <button class="btn-wl-import">📥 Import CSV</button>
+                            <select><option>Tất cả category</option><option>Truy nã</option><option>Mất tích</option><option>Tình nghi</option><option>Trộm cắp</option></select>
+                            <input type="text" placeholder="🔎 Tìm trong watchlist..."/>
+                        </div>
+                        <div class="wl-list" id="watchlistContent"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: LẬP LỊCH & NGUỒN -->
+            <section id="scheduleTab" class="tab">
+                <div class="schedule-dashboard">
+                    <h3>📅 Lập Lịch Phân Tích & Quản Lý Nguồn (PL06 #19,20)</h3>
+
+                    <!-- Schedule Stats -->
+                    <div class="dashboard-cards">
+                        <div class="dash-card">
+                            <div class="card-icon">📅</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">142</div>
+                                <div class="card-label">Schedule Đang Active</div>
+                                <div class="card-sub">5 đang chạy realtime</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon">⚡</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">28 / 30</div>
+                                <div class="card-label">Concurrent Processing</div>
+                                <div class="card-sub">PL06 ≥30 cam đồng thời</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon">📷</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">350</div>
+                                <div class="card-label">Camera Chọn Lựa</div>
+                                <div class="card-sub">PL06 ≥300 cam (mở rộng ∞)</div>
+                            </div>
+                        </div>
+                        <div class="dash-card">
+                            <div class="card-icon">∞</div>
+                            <div class="card-content">
+                                <div class="card-number violet-text">∞</div>
+                                <div class="card-label">Số Video</div>
+                                <div class="card-sub">PL06 không giới hạn (queue)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Schedules List -->
+                    <div class="schedules-list-section">
+                        <h3>📋 Danh Sách Lịch (PL06 - Liên tục / 1 lần / Ngày / Tuần)</h3>
+                        <div class="schedules-list" id="schedulesList"></div>
+                    </div>
+
+                    <!-- Schedule Editor -->
+                    <div class="schedule-editor-section">
+                        <h3>✏️ Tạo Lịch Phân Tích Mới</h3>
+                        <div class="schedule-editor">
+                            <div class="form-row">
+                                <label>Tên lịch:</label>
+                                <input type="text" placeholder="Ví dụ: Khu phố cổ - đêm khuya"/>
+                            </div>
+                            <div class="form-row">
+                                <label>Camera/Nguồn:</label>
+                                <select multiple style="height:90px;">
+                                    <option>CAM_LB_T1_* (Cầu Long Biên - 4 cam)</option>
+                                    <option>CAM_HK_T1_* (Hồ Hoàn Kiếm - 6 cam)</option>
+                                    <option>CAM_PC_T1_* (Phố cổ - 12 cam)</option>
+                                    <option>CAM_CC_T1_* (Khu chung cư - 5 cam)</option>
+                                </select>
+                            </div>
+                            <div class="form-row-grid">
+                                <div class="form-row">
+                                    <label>Chế độ phân tích:</label>
+                                    <select>
+                                        <option>Tóm tắt (Synopsis)</option>
+                                        <option>Trích xuất Face</option>
+                                        <option>Trích xuất LPR</option>
+                                        <option>Forensic Search Index</option>
+                                        <option>Watchlist Detection</option>
+                                        <option>Full pipeline (tất cả)</option>
+                                    </select>
+                                </div>
+                                <div class="form-row">
+                                    <label>Tần suất:</label>
+                                    <select>
+                                        <option>Liên tục (Real-time)</option>
+                                        <option>1 lần (One-shot)</option>
+                                        <option>Hàng ngày</option>
+                                        <option>Hàng tuần</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row-grid">
+                                <div class="form-row"><label>Bắt đầu:</label><input type="time" value="22:00"/></div>
+                                <div class="form-row"><label>Kết thúc:</label><input type="time" value="05:00"/></div>
+                            </div>
+                            <button class="btn-save-schedule">💾 Lưu Lịch</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: BÁO CÁO & QUẢN TRỊ -->
+            <section id="adminTab" class="tab">
+                <div class="admin-dashboard">
+                    <h3>📊 Báo Cáo Thống Kê & Quản Trị (PL06 #23,24)</h3>
+
+                    <!-- Stats Charts -->
+                    <div class="overview-grid">
+                        <div class="overview-section">
+                            <h3>📈 Video Xử Lý 7 Ngày Gần Nhất</h3>
+                            <div class="weekly-chart" id="weeklyVideoChart"></div>
+                        </div>
+                        <div class="overview-section">
+                            <h3>🚨 Cảnh Báo 7 Ngày Gần Nhất</h3>
+                            <div class="weekly-chart" id="weeklyAlertChart"></div>
+                        </div>
+                    </div>
+
+                    <!-- RBAC -->
+                    <div class="rbac-section">
+                        <h3>👥 Phân Quyền Người Dùng (RBAC) - Không Giới Hạn User</h3>
+                        <div class="rbac-toolbar">
+                            <button class="btn-add-user">➕ Thêm User</button>
+                            <button class="btn-roles">🎭 Quản lý Role</button>
+                            <select><option>Tất cả role</option><option>Admin</option><option>Investigator</option><option>Operator</option><option>Analyst</option><option>Viewer</option></select>
+                        </div>
+                        <table class="data-table">
+                            <thead><tr><th>Username</th><th>Họ Tên</th><th>Role</th><th>Đăng Nhập Cuối</th><th>Hoạt Động Hôm Nay</th><th>Thao Tác</th></tr></thead>
+                            <tbody id="usersTbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Audit Log -->
+                    <div class="audit-section">
+                        <h3>📜 Nhật Ký Audit (Append-only, ≥12 tháng)</h3>
+                        <table class="data-table">
+                            <thead><tr><th>Thời gian</th><th>User</th><th>Hành động</th><th>IP</th><th>Kết quả</th></tr></thead>
+                            <tbody id="auditTbody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Export Reports -->
+                    <div class="export-section">
+                        <h3>📤 Xuất Báo Cáo</h3>
+                        <div class="export-form">
+                            <select><option>Báo cáo synopsis</option><option>Báo cáo forensic search</option><option>Báo cáo cảnh báo watchlist</option><option>Báo cáo audit log</option><option>Báo cáo hiệu suất GPU</option></select>
+                            <select><option>Hôm nay</option><option>7 ngày</option><option>30 ngày</option><option>Tùy chỉnh</option></select>
+                            <button class="btn-export">📥 Xuất CSV</button>
+                            <button class="btn-export">📄 Xuất PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: GIÁM SÁT HỆ THỐNG -->
+            <section id="healthTab" class="tab">
+                <div class="health-dashboard">
+                    <h3>💓 Giám Sát Hệ Thống & Hiệu Suất AI</h3>
+
+                    <!-- GPU Stats (PL06 #18 - 4 GPU) -->
+                    <div class="gpu-section">
+                        <h3>🖥️ Hiệu Suất 4 GPU (PL06 #18)</h3>
+                        <div class="gpu-grid" id="gpuGrid"></div>
+                    </div>
+
+                    <!-- AI Models -->
+                    <div class="models-section">
+                        <h3>🧠 Mô Hình AI (Deep Learning - PL06 #3)</h3>
+                        <div class="models-grid" id="modelsGrid"></div>
+                    </div>
+
+                    <!-- Server Status -->
+                    <div class="server-table">
+                        <h3>🖥️ Hạ Tầng Máy Chủ E4</h3>
+                        <table class="data-table">
+                            <thead><tr><th>Máy Chủ</th><th>Vai Trò</th><th>Trạng Thái</th><th>CPU</th><th>RAM</th><th>GPU</th><th>Uptime</th></tr></thead>
+                            <tbody>
+                                <tr><td>E4-AI-01</td><td>Synopsis + Detection</td><td><span class="s-on">Trực Tuyến</span></td><td>72%</td><td>78%</td><td>78% (GPU 0)</td><td>99.9%</td></tr>
+                                <tr><td>E4-AI-02</td><td>Face + LPR</td><td><span class="s-on">Trực Tuyến</span></td><td>68%</td><td>82%</td><td>82% (GPU 1)</td><td>99.8%</td></tr>
+                                <tr><td>E4-SEARCH-01</td><td>Forensic Search (VectorDB)</td><td><span class="s-on">Trực Tuyến</span></td><td>52%</td><td>68%</td><td>—</td><td>99.9%</td></tr>
+                                <tr><td>E4-ALERT-01</td><td>Watchlist + Alert Engine</td><td><span class="s-on">Trực Tuyến</span></td><td>42%</td><td>58%</td><td>—</td><td>99.9%</td></tr>
+                                <tr><td>E4-API-01</td><td>API Gateway + RBAC</td><td><span class="s-on">Trực Tuyến</span></td><td>38%</td><td>52%</td><td>—</td><td>99.9%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Ecosystem -->
+                    <div class="eco-section">
+                        <h3>🔗 Kết Nối Hệ Sinh Thái</h3>
+                        <div class="eco-cards">
+                            <div class="eco-card ok"><div class="eco-name">⬅ E1 C-VMS Relay</div><div class="eco-data">Cam 01 + Cam 02 video relay</div><div class="eco-status">✓ Online • 5,240 cam</div></div>
+                            <div class="eco-card ok"><div class="eco-name">↔ 7 VMS bên thứ 3</div><div class="eco-data">Bosch, Axis, Avigilon, Milestone, Hikvision, Dahua</div><div class="eco-status">✓ All connected</div></div>
+                            <div class="eco-card ok"><div class="eco-name">↔ E5 Behavior</div><div class="eco-data">Chia sẻ kết quả hành vi bất thường</div><div class="eco-status">✓ Online</div></div>
+                            <div class="eco-card ok"><div class="eco-name">⬅ E6 Backup</div><div class="eco-data">Backup index + watchlist</div><div class="eco-status">✓ Daily incremental</div></div>
+                        </div>
+                    </div>
+
+                    <!-- API -->
+                    <div class="api-section">
+                        <h3>🔌 API E4 (REST + WebSocket + SDK)</h3>
+                        <div class="api-list">
+                            <div class="api-card"><span class="method post">POST</span><code>/api/v1/synopsis/create</code><span class="api-desc">Tạo synopsis từ video</span></div>
+                            <div class="api-card"><span class="method get">GET</span><code>/api/v1/synopsis/{id}/result</code><span class="api-desc">Lấy kết quả synopsis</span></div>
+                            <div class="api-card"><span class="method post">POST</span><code>/api/v1/search/forensic</code><span class="api-desc">Forensic search với multi-filter</span></div>
+                            <div class="api-card"><span class="method post">POST</span><code>/api/v1/watchlist/add</code><span class="api-desc">Thêm vào watchlist</span></div>
+                            <div class="api-card"><span class="method ws">WS</span><code>/ws/alerts/realtime</code><span class="api-desc">Stream cảnh báo realtime</span></div>
+                            <div class="api-card"><span class="method post">POST</span><code>/api/v1/schedule/create</code><span class="api-desc">Tạo schedule analysis</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="main-footer">
+                <span>E4 Video AI Synopsis & Forensic v4.2.0</span>
+                <span>18,420 Video • 12.48M Faces • 8.42M Plates</span>
+                <span>4 GPU • 28/30 Concurrent</span>
+                <span>Ecosystem: E1✓ VMS×7✓</span>
+            </footer>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
